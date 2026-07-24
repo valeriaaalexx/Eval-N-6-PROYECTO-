@@ -1,0 +1,51 @@
+@startuml
+
+package "instituto" {
+
+entity "profesores" {
+ci_profesores: int <<PK>>
+--
+nombre_profesores: varchar(100)
+direccion_profesores: text
+telefono_profesores: varchar(20)
+}
+
+entity "materias"{
+codigo_materias: varchar(20) <<PK>>
+--
+nombre_materias: varchar(100)
+ci_profesores: int <<FK>>
+}
+
+entity "alumnos" {
+numero_expediente_alumnos: varchar(100) <<PK>>
+--
+nombre_alumnos: varchar(100)
+apellidos_alumnos: varchar(150)
+fecha_nacimiento_alumnos: date
+id_cursos: int <<FK>>
+} 
+
+entity "matriculas" {
+id_matriculas: varchar (100) <<PK>>
+--
+numero_expediente_alumnos: varchar(100) <<FK>>
+codigo_materias: varchar(20) <<FK>>
+}
+
+entity "cursos" {
+id_cursos: int <<PK>>
+--
+numero_expediente_delegado_cursos: varchar(100) <<FK>> >>UNIQUE<<
+}
+
+profesores ||--|{ materias  : "imparten"
+cursos ||--|{ alumnos : "contienen"
+cursos ||--|| alumnos : "tienen_como_delegado"
+alumnos ||--|{ matriculas : "poseen"
+materias ||--|{ matriculas : "registran"
+
+@enduml
+
+
+

@@ -1,0 +1,24 @@
+// Autor y contacto 
+:author: Valeria Monagas 
+:email: valeriaalexx@gmail.com
+// Atributos generales 
+:doctype: article
+:date: {fecha}
+:econding: utf-8
+:lang: es
+:icons: font
+:toc: right
+:toc-title: índice
+:toclevels: 2
+:sectnums!:
+:copyblocks:
+:linkattrs:
+:hide-uri-scheme:
+:experimental:
+:plantuml:
+// Etiquetas para figuras y tablas
+:figure-caption: Figure 
+:example-caption: Ejemplo 
+:table-caption: Tabla
+// Enlaces reutilizables
+:subir: xref:#[ Volver arriba]

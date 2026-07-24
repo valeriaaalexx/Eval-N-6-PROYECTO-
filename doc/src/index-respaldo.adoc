@@ -1,0 +1,61 @@
+= *Instituto*
+include::../include/atributos.adoc[]
+image::banner[]
+
+Estructura de Base de Datos - EVAL N°4
+
+== *Autores*
+** Valeria Monagas 
+** Jhoel Sanchez
+** Yeicxibeth De La Rosa
+** Jose Martinez
+     
+
+== *Problema*
+Diseñar el modelo entidad-relación y la base de datos de un Instituto. 
+En la base de datos se desea guardar los datos de los profesores del Instituto (cedula, nombre, dirección y teléfono). 
+Los profesores imparten materiass, y cada materia tiene un código y un nombre.
+Cada alumno está matriculado en una o varias materias. De cada alumno se desea guardar n° de expediente, nombre, apellidos y fecha de nacimiento.
+Los profesores pueden impartir varias materias, pero una materia sólo puede ser impartida por un profesor. 
+Cada curso tiene un grupo de alumnos, uno de los cuales es el delegado del grupo.
+
+== *Requerimientos*
+
+=== *Requerimientos Funcionales*
+* RF01 Crear estructura del proyecto.
+
+* RF02 Construir una base de datos de los ejercicios adjuntos: Ejercicio #3.
+
+* RF03 Diseñar el modelo entidad-relación 
+
+** *Entidades* 
+*** Profesores (cedula, nombre, dirección y teléfono). 
+*** Materias (código y un nombre).
+*** Alumnos (n° de expediente, nombre, apellidos y fecha de nacimiento).
+
+** *Relaciones*
+*** Profesores <--> Materias  
+**** Los profesores pueden impartir varias materias, pero una materia sólo puede ser impartida por un profesor. 
+
+*** Alumnos <--> Materias 
+**** Cada alumno está matriculado en una o varias materias, y una materia tiene inscritos a muchos alumnos.
+
+*** Cursos <--> Alumnos
+**** Cada curso tiene un grupo de alumnos, uno de los cuales es el delegado del grupo.
+
+* RF04 Diseñar el diagrama relacional 
+
+* RF05 Diseñar la base de datos del Instituto. 
+** Crear Database.
+** Crear Tablas.
+** Realizar 10 registros.
+
+=== *Requerimientos no funcionales* 
+** El sistema de gestión de bases de datos será *MariaDB*
+** El entorno de despliegue y ejecución del servidor de base de datos será un sistema operativo basado en *Linux* específicamente en las distribuciones *Debian 12/13*
+
+== *Diseño*
+=== *Diagramas*
+image::recursos/img/diagrama-relacional.png[] 
+  
+{subir}

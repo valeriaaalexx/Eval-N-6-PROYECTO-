@@ -1,0 +1,330 @@
+= *Instituto*
+include::../include/atributos.adoc[]
+image::banner[]
+
+Estructura de Base de Datos - EVAL N°5
+
+== *Autores*
+** Valeria Monagas 
+** Jhoel Sanchez
+** Yeicxibeth De La Rosa
+** Jose Martinez
+     
+
+== *Problema*
+Diseñar el modelo entidad-relación.
+Diseñar la base de datos de un Instituto. Realizar una aplicacion donde se agreguen nuevos registros,se editen,consulten y se conecten con la 
+base de datos. 
+
+== *Requerimientos*
+
+=== *Requerimientos Funcionales*
+* RF01 Crear estructura del proyecto.
+
+* RF02 Construir una base de datos de los ejercicios adjuntos: Ejercicio #3.
+
+* RF03 Diseñar el modelo entidad-relación 
+
+** *Entidades* 
+*** Profesores (cedula, nombre, dirección y teléfono). 
+*** Materias (código y un nombre).
+*** Alumnos (n° de expediente, nombre, apellidos y fecha de nacimiento).
+
+** *Relaciones*
+*** Profesores <--> Materias  
+**** Los profesores pueden impartir varias materias, pero una materia sólo puede ser impartida por un profesor. 
+
+*** Alumnos <--> Materias 
+**** Cada alumno está matriculado en una o varias materias, y una materia tiene inscritos a muchos alumnos.
+
+*** Cursos <--> Alumnos
+**** Cada curso tiene un grupo de alumnos, uno de los cuales es el delegado del grupo.
+
+* RF04 Diseñar el diagrama relacional 
+
+* RF05 Diseñar la base de datos del Instituto. 
+** Crear Database.
+** Crear Tablas.
+** Realizar 10 registros.
+
+* RF06 Diseñar una app en donde se agreguen nuevos registros,se editen,consulten y se conecten con la 
+base de datos.
+
+** Gestión de Alumnos: El sistema debe permitir registrar, listar, buscar por expediente o nombre, editar datos básicos y eliminar alumnos, permitiendo opcionalmente asociar al estudiante a un curso específico.
+
+** Gestión de Cursos: El sistema debe registrar aulas/cursos únicos y permitir la asignación o modificación de un alumno en rol de "Delegado" usando su número de expediente.
+
+** Gestión de Profesores: El sistema debe registrar la información de identidad (Cédula de Identidad), datos de contacto y dirección de los docentes que dictan clases en la institución.
+
+** Gestión de Materias: El sistema debe permitir el registro de asignaturas académicas bajo un código único, asignando obligatoriamente a un profesor responsable a través de su CI.
+
+** Control de Matrículas: El sistema debe registrar la inscripción formal de un alumno (expediente) en una materia específica (código de materia), generando un identificador único por matrícula.
+
+** Interfaz de Navegación: El sistema debe proveer menús visuales interactivos en consola que validen las entradas del usuario y limpien la pantalla de manera procedural para facilitar la interacción.
+
+
+=== *Requerimientos no funcionales* 
+
+** El sistema de gestión de bases de datos será *MariaDB*
+** El entorno de despliegue y ejecución del servidor de base de datos será un sistema operativo basado en *Linux* específicamente en las distribuciones *Debian 12/13*
+** Se conectara a la app la base de datos *instituto* 
+** Se utilizara el paradigma Procedimental para diseñar la app
+
+== *Diseño*
+
+=== *Diagramas*
+image::../recursos/img/diagrama-relacional.png[Diagrama Relacional] 
+
+=== *APP*
+==== *Algoritmos*
+
+[source, subs=+quotes]
+Algoritmo Iniciar Sistema
+----
+Inicio
+  Intentar conectar con la base de datos del sistema
+  Si la conexión falla entonces
+    Mostrar "Error: No se pudo conectar al sistema"
+    Cerrar programa
+  Sino
+  Repetir
+    Limpiar la pantalla
+    Mostrar "--- MENÚ PRINCIPAL ---"
+    Mostrar "1- Gestionar Alumnos"
+    Mostrar "2- Gestionar Cursos"
+    Mostrar "3- Gestionar Profesores"
+    Mostrar "4- Gestionar Materias"
+    Mostrar "5- Gestionar Matrículas"
+    Mostrar "q- Salir del Sistema"
+    Pedir la opción seleccionada
+    Leer opcion seleccionada
+    Si opcion seleccionada es "1" entonces
+      Llamar al algoritmo gestionar_tabla para la tabla "Alumnos"
+    Sino Si opcion seleccionada es "2" entonces
+      Llamar al algoritmo gestionar_tabla para la tabla "Cursos"
+    Sino Si opcion seleccionada es "3" entonces
+      Llamar al algoritmo gestionar_tabla para la tabla "Profesores"
+    Sino Si opcion seleccionada es "4" entonces
+      Llamar al algoritmo gestionar_tabla para la tabla "Materias"
+    Sino Si opcion seleccionada es "5" entonces
+      Llamar al algoritmo gestionar_tabla para la tabla "Matrículas"
+    Sino Si opcion seleccionada es "q" entonces
+      Mostrar "Finalizando sesión..."
+      Cerrar la conexión con la base de datos
+      Mostrar "Hasta luego. Cerrando conexion con la base de datos"
+      Cerrar programa
+    Sino
+      Mostrar "Opción no válida. Intente de nuevo."
+    Sino
+  Hasta que opcion seleccionada sea igual a "q"
+Fin
+----
+
+[source, subs=+quotes]
+Algoritmo Gestionar Tabla  
+----
+Inicio
+  Repetir
+    Limpiar la pantalla
+    Mostrar el título de la gestión de la tabla seleccionada
+    Mostrar las opciones del submenú:
+      1. Listar todo
+      2. Buscar registro
+      3. Agregar nuevo
+      4. Editar existente
+      5. Eliminar
+      q. Volver al menú principal
+    Mostrar "Seleccione una opción: "
+    Leer opcion
+    Si opcion es "1" entonces
+      Llamar al algoritmo listar para la tabla activa
+      Llamar al algoritmo pausar
+    Sino Si opcion es "2" entonces
+      Llamar al algoritmo buscar para la tabla activa
+      Llamar al algoritmo pausar
+    Sino Si opcion sub es "3" entonces
+      Llamar al algoritmo agregar para la tabla activa
+      Llamar al algoritmo pausar
+    Sino Si opcion sub es "4" entonces
+      Llamar al algoritmo editar para la tabla activa
+      Llamar al algoritmo pausar
+    Sino Si opcion sub es "5" entonces
+      Llamar al algoritmo eliminar para la tabla activa
+      Llamar al algoritmo pausar
+    Sino Si opcion sub es "q" entonces
+      Salir de este submenú para regresar al menú principal
+    Sino
+      Mostrar "Error: Opción no válida, intente de nuevo."
+      Llamar al algoritmo pausar
+    Sino
+  Hasta que opcion sub sea igual a "q"
+Fin
+----
+
+[source, subs=+quotes]
+Algoritmo Obtener columnas 
+----
+Inicio
+  Enviar a la base de datos la orden de describir la estructura de la tabla activa
+  Recibir la lista con todos los campos detectados
+  Crear una lista vacía para almacenar los nombres de las columnas
+  Definir como nula la llave primaria de control
+  Para cada campo recibido de la estructura Hacer
+    Guardar el nombre del campo en la lista de columnas
+    Si el campo está marcado como llave principal ("PRI") entonces
+      Guardar este campo como la llave primaria de control
+    Sino
+      Si no se detectó ninguna llave primaria y la lista de columnas tiene datos entonces
+      Tomar la primera columna de la lista como la llave de control por defecto
+    Sino
+      Devolver la lista de columnas completa y la llave primaria identificada
+Fin
+----
+
+[source, subs=+quotes]
+Algoritmo listar
+----
+Inicio
+  Mostrar el título de la lista general de la tabla seleccionada
+  Llamar al algoritmo obtener columnas para conocer los campos
+  Pedir a la base de datos todos los registros almacenados en esa tabla
+  Si no se encuentra ningún registro guardado entonces
+    Mostrar "No hay registros en la tabla."
+    Salir del algoritmo
+  Sino
+  Unir los nombres de las columnas para imprimirlos como una cabecera organizada
+  Para cada registro encontrado en el sistema Hacer
+    Organizar y mostrar los valores alineados en la pantalla columna por columna
+Fin
+----
+
+[source, subs=+quotes]
+Algoritmo Buscar
+----
+Inicio
+  Mostrar el título de búsqueda para la tabla activa
+  Llamar al algoritmo obtener columnas para saber los campos y la llave de control
+  Mostrar "Ingresa el valor a buscar (ej. campo " + llave_primaria + "): "
+  Leer el texto busqueda
+  Si el texto busqueda está completamente vacío entonces
+    Salir del algoritmo
+  Sino
+  Si la tabla tiene más de una columna entonces
+    Definir una segunda columna de apoyo para ampliar la búsqueda
+  Sino
+    Usar la misma llave primaria como apoyo
+  Sino
+  Buscar en la base de datos los registros donde la llave de control sea exacta o la columna de apoyo contenga el texto ingresado
+  Si no se encuentra ninguna coincidencia entonces
+    Mostrar "No se encontraron registros con ese criterio."
+    Salir del algoritmo
+  Sino
+  Mostrar la cantidad de coincidencias halladas en el sistema
+  Para cada registro que coincida Hacer
+  Mostrar los detalles organizados uniendo el nombre de cada columna con su valor correspondiente
+Fin
+----
+
+
+[source, subs=+quotes]
+Algoritmo agregar
+----
+Inicio
+  Mostrar el título de agregar nuevo registro en la tabla seleccionada
+  Llamar al algoritmo obtener columnas para saber qué datos requiere la tabla
+  Crear una lista vacía para guardar las respuestas del usuario
+  Para cada columna encontrada en la tabla Hacer
+    Si el nombre de la columna contiene la palabra "fecha" entonces
+      Mostrar el nombre de la columna con la sugerencia "(AAAA-MM-DD): "
+    Sino
+      Mostrar el nombre de la columna: "
+    Sino
+    Leer la entrada usuario
+    Si la entrada usuario está vacío entonces
+      Guardar el valor como un dato Nulo o vacío
+    Sino
+      Si el nombre de la columna contiene la palabra "fecha" entonces
+        Intentar validar que la entrada usuario cumpla el formato exacto de Año-Mes-Día
+        Si la validación falla por un formato incorrecto entonces
+          Mostrar "Error: Formato de fecha incorrecto. Debe ser AAAA-MM-DD."
+          Salir del algoritmo inmediatamente sin guardar nada  
+    Sino
+      Guardar la entrada_usuario en la lista de respuestas
+    Sino 
+      Enviar la orden de inserción a la base de datos usando las columnas y la lista de respuestas acumuladas
+      Confirmar y asegurar la transacción en la base de datos de manera permanente
+      Mostrar "Registro agregado con éxito en la tabla."
+Fin
+----
+
+[source, subs=+quotes]
+Algoritmo Editar
+----
+Inicio
+  Mostrar el título de edición para la tabla activa
+  Llamar al algoritmo obtener columnas para conocer las columnas y la llave de control
+  Mostrar "Ingresa el identificador (" + llave_primaria + ") del registro a editar: "
+  Leer registro
+  Buscar en la base de datos el registro que tenga ese identificador exacto
+  Si no se encuentra el registro entonces
+    Mostrar "Error: El registro no existe."
+    Salir del algoritmo
+  Sino
+    Mostrar "Registro actual encontrado. Deje el campo en blanco para no modificarlo:"
+    Crear una lista vacía para los nuevos datos revisados
+    Para cada columna con su valor actual en la ficha Hacer
+      Si la columna es igual a la llave de control entonces
+         Guardar el valor original directamente en la lista 
+         Pasar a la siguiente columna
+      Sino 
+       Si el nombre de la columna contiene la palabra "fecha" entonces
+          Mostrar "Nuevo valor para " + columna + " [" + valor actual + "] (AAAA-MM-DD): "
+      Sino
+          Mostrar "Nuevo valor para " + columna + " [" + valor actual + "]: "
+      Sino
+          Leer nuevo valor
+        Si nuevo valor está vacío entonces
+          Guardar el valor actual que ya tenía la ficha originalmente
+      Sino
+        Si el nombre de la columna contiene la palabra "fecha" entonces
+          Intentar validar que nuevo_valor cumpla el formato exacto de Año-Mes-Día
+        Si la validación falla por formato incorrecto entonces
+          Mostrar "Error: Formato de fecha incorrecto. No se realizaron cambios."
+          Salir del algoritmo inmediatamente sin actualizar nada         Sino 
+        Guardar el nuevo valor en la lista 
+      Sino 
+        Enviar la orden de actualización a la base de datos modificando los campos modificados del registro con el identificador inicial
+        Confirmar y asegurar la transacción en la base de datos de manera permanente
+        Mostrar "Registro actualizado con éxito."
+Fin
+----
+
+[source, subs=+quotes]
+Algoritmo Eliminar
+----
+Inicio
+  Mostrar el título de eliminación para la tabla activa
+  Llamar al algoritmo obtener columnas para saber cuál es la llave de control
+  Mostrar "Ingresa el identificador (" + llave_primaria + ") del registro que deseas eliminar: "
+  Leer registro
+  Buscar en la base de datos si existe el registro con ese identificador
+  Si no existe entonces
+    Mostrar "Error: Registro no encontrado."
+    Salir del algoritmo
+  Sino
+    Mostrar "¿Estás seguro de que deseas eliminar el registro " + id_registro + "? (s/n): "
+  Leer confirmar
+  Si confirmar es diferente de la letra "s" entonces
+    Mostrar "Operación cancelada."
+    Salir del algoritmo
+  Sino
+    Intentar borrar de forma definitiva el registro de la tabla usando su identificador único
+    Confirmar y asegurar los cambios de manera permanente en la base de datos
+    Mostrar "Registro eliminado correctamente de la tabla."
+  Si ocurre un error durante el borrado por dependencias de datos entonces
+    Mostrar "Error al eliminar. (Asegúrate de que no tenga datos dependientes en otras tablas)."
+Fin
+----
+
+
+{subir}
